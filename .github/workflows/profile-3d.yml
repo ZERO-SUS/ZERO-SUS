@@ -30,6 +30,13 @@ jobs:
           USERNAME: ${{ github.repository_owner }}   # -> ZERO-SUS (live data)
           SETTING_JSON: profile-3d.json              # -> our grayscale/dual theme
 
+      - name: Replace donut chart with ALL repository languages (no "other")
+        run: python3 .github/scripts/update_all_languages.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_USERNAME: ${{ github.repository_owner }}
+          SVG_PATH: profile-3d-contrib/profile-bw-dual.svg
+
       - name: Commit updated graph
         run: |
           git config user.name  "github-actions[bot]"
